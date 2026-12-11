@@ -31,6 +31,26 @@
       line-height: 1.6;
     }
 
+    .site-backdrop {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(90deg, rgba(166, 78, 112, .08), rgba(42, 68, 112, .08)),
+        linear-gradient(rgba(246, 241, 233, .8), rgba(246, 241, 233, .8)),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Zendaya_2019_by_Glenn_Francis.jpg/960px-Zendaya_2019_by_Glenn_Francis.jpg"),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Tom_Holland_by_Gage_Skidmore.jpg/960px-Tom_Holland_by_Gage_Skidmore.jpg");
+      background-position: center, center, left center, right center;
+      background-repeat: no-repeat;
+      background-size: cover, cover, 50% 100%, 50% 100%;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     a { color: inherit; }
 
     .wrap {
@@ -74,9 +94,9 @@
       align-items: end;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 76% 34%, rgba(198, 129, 153, .38), transparent 28%),
-        radial-gradient(ellipse at 75% 57%, rgba(219, 171, 177, .58), transparent 40%),
-        linear-gradient(118deg, #f8f3ec 15%, #efe0dc 58%, #d7b5b4 100%);
+        radial-gradient(ellipse at 76% 34%, rgba(198, 129, 153, .24), transparent 28%),
+        radial-gradient(ellipse at 75% 57%, rgba(219, 171, 177, .32), transparent 40%),
+        linear-gradient(118deg, rgba(248, 243, 236, .84) 15%, rgba(239, 224, 220, .7) 58%, rgba(215, 181, 180, .58) 100%);
     }
 
     .hero::before {
@@ -189,7 +209,7 @@
 
     .intro-copy p { margin: 0 0 18px; }
 
-    .timeline-section { background: var(--panel); }
+    .timeline-section { background: rgba(233, 223, 216, .84); }
 
     .timeline-heading {
       display: flex;
@@ -309,7 +329,7 @@
 
     .quote {
       padding-block: 85px;
-      background: #e8c1cb;
+      background: rgba(232, 193, 203, .9);
       color: #271d26;
       text-align: center;
     }
@@ -345,6 +365,10 @@
 
     @media (max-width: 700px) {
       .wrap { width: min(100% - 36px, 560px); }
+      .site-backdrop {
+        background-position: center, center, center top, center bottom;
+        background-size: cover, cover, 100% 50%, 100% 50%;
+      }
       .topbar { padding-block: 19px; }
       nav { gap: 13px; }
       nav a { font-size: .62rem; letter-spacing: .04em; }
@@ -371,6 +395,7 @@
   </style>
 </head>
 <body>
+  <div class="site-backdrop" aria-hidden="true"></div>
   <header class="hero" id="accueil">
     <div class="topbar wrap">
       <a class="brand" href="#accueil" aria-label="Zendaya, accueil">Z /</a>
@@ -381,10 +406,10 @@
       </nav>
     </div>
     <div class="hero-content wrap">
-      <p class="eyebrow">Actrice · Productrice · Icône de style</p>
+      <p class="eyebrow">Zendaya en MJ · Tom Holland en Spider-Man</p>
       <h1>Zendaya</h1>
       <div class="hero-bottom">
-        <p>Une présence singulière, du petit écran aux plus grandes scènes du cinéma.</p>
+        <p>Deux héros, un même univers : leurs portraits habillent désormais tout le site.</p>
         <a class="scroll-link" href="#portrait">Découvrir son univers&nbsp; ↓</a>
       </div>
     </div>
